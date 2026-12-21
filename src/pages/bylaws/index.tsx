@@ -46,7 +46,7 @@ export const ByLaws = () => {
                             <tr>
                                 <th>Name</th>
                                 <th>Role</th>
-                                <th>Email</th>
+                                <th className={styles.emailColumn}>Email</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -54,7 +54,7 @@ export const ByLaws = () => {
                                 <tr key={index}>
                                     <td>{member.name ?? '—'}</td>
                                     <td>{member.role}</td>
-                                    <td>
+                                    <td className={styles.emailColumn}>
                                         {member.email
                                             ? <a className={styles.link} href={`mailto:${member.email}`}>{member.email}</a>
                                             : '—'}
