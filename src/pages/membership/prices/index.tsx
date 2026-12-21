@@ -53,7 +53,7 @@ export const MembershipPrices = (props : MembershipPricesProps) => {
                             <div className={style.mobileExplanation}>
                                 <div>
                                     <h2 className={style.mobileExplanationTitle}>
-                                        CAD $${itemsData[item]} per year
+                                        CAD ${itemsData[item]} per year
                                     </h2>
                                     <p>
                                         Membership fee for ${item.toString().toLowerCase()}
