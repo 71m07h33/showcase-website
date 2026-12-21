@@ -6,7 +6,7 @@ import styles from './index.module.scss';
  *
  * @param content Text displayed inside the button
  * @param selected Enables the "selected" style (inverted background)
- * @param color Main color of the button ('black' or 'white')
+ * @param color Main color of the button ('black', 'white', 'green' or 'light' = white background with black text)
  * @param size Text size (in rem)
  * @param onClick Function called on click
  *
@@ -23,7 +23,7 @@ import styles from './index.module.scss';
 type ButtonProps = {
     children: React.ReactNode;
     selected?: boolean;
-    color: 'black' | 'white' | 'green';
+    color: 'black' | 'white' | 'green' | 'light';
     size?: number;
     onClick?: () => void; // Optional click handler, in case the button is used for navigation (e.g., wrapped in an <a> tag)
 }
