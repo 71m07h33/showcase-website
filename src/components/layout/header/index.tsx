@@ -9,6 +9,7 @@ import styles from './index.module.scss';
 
 import menuIcon from '../../../assets/icons/menu.svg';
 import closeIcon from '../../../assets/icons/close.svg';
+import storkLogo from '../../../assets/icons/stork_logo.svg';
 
 const openExternal = (url: string) => {
     window.open(url, '_blank', 'noreferrer');
@@ -24,66 +25,60 @@ export const Header = () => {
     
     return (
         <header className={styles.header}>
-            <div className={styles.mainBar}>
-                <button className={styles.logo}
-                        onClick={() => {
-                            navigate('/');
-                            setOverlayIsOpen(false); 
-                        }}
-                >
-                    STORK
-                </button>
-                {isMobile ?
-                    <div className={styles.mobileNavigation}>
-                        <Button
-                                color="black"
-                                size={1}
-                                onClick={() => setOverlayIsOpen(!overlayIsOpen)}
-                        >
-                            {overlayIsOpen ?
-                                <img src={closeIcon} alt="Close Icon" />
-                            :
-                                <img src={menuIcon} alt="Menu Icon" />
-                            }
-                        </Button>
-                    </div> 
-                : 
-                    <nav className={styles.navigation}>
-                        <Navigation
-                            selected={location === Location.Missions}
-                            onClick={() => navigate('/missions')}
-                        >
-                            Missions
-                        </Navigation>
-                        <Navigation
-                            selected={location === Location.About}
-                            onClick={() => navigate('/about-us')}
-                        >
-                            About us
-                        </Navigation>
-                        <Button
-                                selected={location === Location.Membership}
-                                color="black"
-                                size={1}
-                                onClick={() => navigate('/membership')}
-                        >
-                            Join us
-                        </Button>
-                    </nav>
-                }
-            </div>
-            {!isMobile &&
-                <nav className={styles.subHeader}>
+            <button className={styles.logo}
+                    onClick={() => {
+                        navigate('/');
+                        setOverlayIsOpen(false);
+                    }}
+            >
+                <img className={styles.logoImage} src={storkLogo} alt="STORK logo" />
+            </button>
+            {isMobile ?
+                <div className={styles.mobileNavigation}>
+                    <Button
+                            color="black"
+                            size={1}
+                            onClick={() => setOverlayIsOpen(!overlayIsOpen)}
+                    >
+                        {overlayIsOpen ?
+                            <img src={closeIcon} alt="Close Icon" />
+                        :
+                            <img src={menuIcon} alt="Menu Icon" />
+                        }
+                    </Button>
+                </div>
+            :
+                <nav className={styles.navigation}>
+                    <Navigation
+                        selected={location === Location.Missions}
+                        onClick={() => navigate('/missions')}
+                    >
+                        Missions
+                    </Navigation>
+                    <Navigation
+                        selected={location === Location.About}
+                        onClick={() => navigate('/about-us')}
+                    >
+                        About us
+                    </Navigation>
                     {Object.entries(ExternalLinksMapping).map(([label, url]) => (
-                        <Button
+                        <Navigation
                             key={label}
-                            color="light"
-                            size={0.875}
+                            selected={false}
                             onClick={() => openExternal(url)}
                         >
                             {label}
-                        </Button>
+                        </Navigation>
                     ))}
+                    <Button
+                            selected={location === Location.Membership}
+                            color="black"
+                            size={1}
+                            className={styles.compactButton}
+                            onClick={() => navigate('/membership')}
+                    >
+                        Join us
+                    </Button>
                 </nav>
             }
         </header>
