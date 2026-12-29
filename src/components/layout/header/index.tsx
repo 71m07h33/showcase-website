@@ -9,7 +9,7 @@ import styles from './index.module.scss';
 
 import menuIcon from '../../../assets/icons/menu.svg';
 import closeIcon from '../../../assets/icons/close.svg';
-import storkLogo from '../../../assets/icons/stork_logo.svg';
+import storkLogo from '../../../assets/icons/stork_logo.png';
 
 const openExternal = (url: string) => {
     window.open(url, '_blank', 'noreferrer');
