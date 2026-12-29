@@ -7,6 +7,7 @@ enum Items {
     Emerging = 'Emerging Professionals',
     Senior = 'Senior Professionals',
     Donation = 'Make a donation',
+    Portal = 'Manage my membership',
 }
 
 const itemsData: Record<Items, number | undefined> = {
@@ -14,6 +15,7 @@ const itemsData: Record<Items, number | undefined> = {
     [Items.Emerging]: 30,
     [Items.Senior]: 48,
     [Items.Donation]: undefined,
+    [Items.Portal]: undefined,
 };
 
 const stripeLinks: Record<Items, string | undefined> = {
@@ -21,6 +23,7 @@ const stripeLinks: Record<Items, string | undefined> = {
     [Items.Emerging]: process.env.REACT_APP_STRIPE_LINK_EMERGING,
     [Items.Senior]: process.env.REACT_APP_STRIPE_LINK_SENIOR,
     [Items.Donation]: process.env.REACT_APP_STRIPE_LINK_DONATION,
+    [Items.Portal]: process.env.REACT_APP_STRIPE_PORTAL_LINK
 };
 
 const goToCheckout = (item: Items) => {
@@ -77,6 +80,15 @@ export const MembershipPrices = (props : MembershipPricesProps) => {
                                     {`Join as a ${item.toString().toLowerCase()}`}
                                 </Button>
                             </div>
+                            : item === Items.Portal ?
+                             <div className={style.mobileExplanation}>
+                                <h2 className={style.mobileExplanationTitle}>
+                                    Manage your STORK membership from your customer portal
+                                </h2>
+                                <Button color="green" selected={true} onClick={() => goToCheckout(item)}>
+                                    Customer portal
+                                </Button>
+                            </div>
                             :
                              <div className={style.mobileExplanation}>
                                 <h2 className={style.mobileExplanationTitle}>
@@ -119,6 +131,15 @@ export const MembershipPrices = (props : MembershipPricesProps) => {
                                 </div>
                                 <Button color="green" selected={true} onClick={() => goToCheckout(item)}>
                                     {`Join as a ${item.toString().toLowerCase()}`}
+                                </Button>
+                            </div>
+                            : item === Items.Portal ?
+                             <div className={style.explanation}>
+                                <h2 className={style.explanationTitle}>
+                                    Manage your STORK membership from your customer portal
+                                </h2>
+                                <Button color="green" selected={true} onClick={() => goToCheckout(item)}>
+                                    Customer portal
                                 </Button>
                             </div>
                             :
