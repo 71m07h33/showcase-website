@@ -2,6 +2,7 @@ import style from './index.module.scss';
 
 import uo from '../../../assets/illustrations/uo.png';
 import vu from '../../../assets/illustrations/vu.png';
+import ojc from '../../../assets/illustrations/ojc.png';
 
 export const HomeSupport = () => {
     return (
@@ -10,6 +11,7 @@ export const HomeSupport = () => {
             <div className={style.content}>                
                 <img src={uo} alt="University of Ottawa Library" className={style.logo} />
                 <img src={vu} alt="Vrije Universiteit Amsterdam" className={style.logo} />
+                <img src={ojc} alt="Open Journal Collective" className={style.logo} />
             </div>
         </div>
     );
